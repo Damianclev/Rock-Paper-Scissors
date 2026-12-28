@@ -1,10 +1,14 @@
 import random
 
-from flask import Flask, request
+from flask import Flask, request, render_template
 
 from rps import determine_winner, options
 
 app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return render_template("index.html")
 
 @app.route("/hello", methods=["POST"])
 def hello():
